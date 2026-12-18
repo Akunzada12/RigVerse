@@ -1,0 +1,26 @@
+{
+  "max": {
+    "name": "Max", "style": "Hero", "shape": "round",
+    "legUpper": 0.42, "legLower": 0.40, "ankle": 0.08, "foot": 0.16,
+    "spine": 0.20, "chest": 0.28, "neck": 0.08, "head": 0.30,
+    "hipWidth": 0.22, "shoulderWidth": 0.40, "armUpper": 0.29, "armLower": 0.26, "hand": 0.10,
+    "limb": 0.062, "torso": 0.15,
+    "colors": {"skin": "#f2b48c", "shirt": "#e5533d", "pants": "#2f4b7c", "shoe": "#2b2b2b", "accent": "#5a3418"}
+  },
+  "bolt": {
+    "name": "Bolt", "style": "Robot", "shape": "box",
+    "legUpper": 0.34, "legLower": 0.34, "ankle": 0.09, "foot": 0.20,
+    "spine": 0.22, "chest": 0.34, "neck": 0.08, "head": 0.28,
+    "hipWidth": 0.26, "shoulderWidth": 0.56, "armUpper": 0.34, "armLower": 0.33, "hand": 0.13,
+    "limb": 0.068, "torso": 0.20,
+    "colors": {"skin": "#b9c4d0", "shirt": "#3fa7a3", "pants": "#66758a", "shoe": "#f2b134", "accent": "#f2b134"}
+  },
+  "pip": {
+    "name": "Pip", "style": "Chibi", "shape": "round",
+    "legUpper": 0.21, "legLower": 0.20, "ankle": 0.07, "foot": 0.15,
+    "spine": 0.14, "chest": 0.19, "neck": 0.05, "head": 0.48,
+    "hipWidth": 0.20, "shoulderWidth": 0.32, "armUpper": 0.20, "armLower": 0.18, "hand": 0.09,
+    "limb": 0.060, "torso": 0.14,
+    "colors": {"skin": "#ffd1b0", "shirt": "#8d6ad9", "pants": "#3c9d5d", "shoe": "#d9486e", "accent": "#f28c28"}
+  }
+}

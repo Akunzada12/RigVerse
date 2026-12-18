@@ -1,0 +1,35 @@
+/* Training dashboard. Colours and controls come from style.css. */
+body { height:auto; min-height:100vh; }
+main { display:block; width:100%; max-width:960px; margin:0 auto; padding:16px; background:none; border:0; }
+.panel { margin-bottom:12px; padding:18px 20px; overflow:visible; animation:rise .45s var(--ease) both; }
+.panel:nth-of-type(2) { animation-delay:.04s; } .panel:nth-of-type(3) { animation-delay:.08s; } .panel:nth-of-type(4) { animation-delay:.12s; }
+.panel h2 { font-size:17px; font-stretch:108%; margin:0 0 6px; }
+h3 { font-size:14px; margin:20px 0 8px; }
+.row { display:flex; flex-wrap:wrap; align-items:end; gap:10px 14px; margin-top:12px; }
+.row .field { margin:0; }
+.row .hint { align-self:center; overflow-wrap:anywhere; }
+#record { display:inline-block; min-width:0; }
+progress { align-self:center; width:180px; height:8px; accent-color:var(--set); }
+
+#problem { margin-bottom:12px; padding:10px 14px; border-radius:6px; background:var(--ink); border:1px solid var(--edge); }
+#coverage { display:grid; grid-template-columns:repeat(auto-fill, minmax(130px, 1fr)); gap:12px 20px; }
+#coverage b { display:flex; justify-content:space-between; font-weight:550; text-transform:capitalize; }
+#noClips { margin-top:14px; }
+#coverage b span { text-transform:none; color:var(--muted); font-weight:400; font-variant-numeric:tabular-nums; }
+#coverage i { display:block; height:6px; margin-top:5px; border-radius:3px; background:var(--raised); overflow:hidden; }
+#coverage i::before { content:""; display:block; height:100%; width:var(--part); background:var(--set); border-radius:3px; }
+
+.scroll { overflow-x:auto; }
+table { font-size:13px; margin-top:14px; }
+th { padding:6px 8px; text-align:left; font-weight:550; color:var(--muted); border-bottom:1px solid var(--edge); text-transform:capitalize; }
+td { padding:6px 8px; }
+tbody th { color:var(--text); border-color:var(--line); }
+th:not(:first-child), td { text-align:right; }
+#sessions th:nth-child(2) { text-align:left; }
+#sessions tbody th { text-transform:none; }
+#scores .best { font-weight:700; }
+#matrix td, #matrix th:not(:first-child) { text-align:center; }
+#matrix td { border:2px solid var(--panel); background:color-mix(in srgb, var(--set) var(--share), var(--raised)); }
+#matrix td.strong { color:var(--ink); }
+details { margin-top:14px; } summary { cursor:pointer; }
+pre { margin:8px 0 0; padding:10px; border-radius:6px; background:var(--bench); white-space:pre-wrap; overflow-wrap:anywhere; font:12px/1.5 Consolas, monospace; }

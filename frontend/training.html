@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RigVerse Training</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/training.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="appbar">
+  <h1 class="logo">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="6" r="4"/><path d="M16 11v10M16 13L6 8M16 13l10 6M16 21l-6 9M16 21l7 9"/></svg>
+    RigVerse <span class="crumb">Training</span>
+  </h1>
+  <a class="navlink" href="/">Back to the studio</a>
+</header>
+<main>
+  <p id="problem" role="alert" hidden></p>
+
+  <section class="panel" aria-labelledby="collectTitle">
+    <h2 id="collectTitle">1. Record clips</h2>
+    <p class="hint">Opens a recorder window on this computer. Press 1 to 6 to record an action. Use the same person ID for the same person every time, and get their consent. Stop the studio camera first.</p>
+    <div class="row">
+      <label class="field">Person ID<input id="participant" maxlength="20" placeholder="p1" autocomplete="off"></label>
+      <button id="record" class="primary">Open recorder</button>
+      <span id="recordState" class="hint" aria-live="polite"></span>
+    </div>
+    <h3 id="coverageTitle">Sessions recorded per action</h3>
+    <ul id="coverage" aria-labelledby="coverageTitle"></ul>
+    <div class="scroll"><table id="sessions"></table></div>
+    <p id="noClips" class="hint">No clips yet.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="featuresTitle">
+    <h2 id="featuresTitle">2. Extract movement features</h2>
+    <p class="hint">Finds 33 body landmarks in each new video and writes <code>ml/dataset/features.csv</code>.</p>
+    <div class="row">
+      <button id="features">Extract features</button>
+      <progress id="featuresBar" aria-label="Feature extraction progress" hidden></progress>
+      <span id="featuresState" class="hint" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="trainTitle">
+    <h2 id="trainTitle">3. Train Random Forest, SVM and KNN</h2>
+    <p id="ready" class="hint"></p>
+    <div class="row">
+      <button id="train">Train models</button>
+      <progress id="trainBar" aria-label="Training progress" hidden></progress>
+      <span id="trainState" class="hint" aria-live="polite"></span>
+    </div>
+    <details id="logBox" hidden><summary>Output of the last step</summary><pre id="log"></pre></details>
+  </section>
+
+  <section class="panel" aria-labelledby="resultsTitle">
+    <h2 id="resultsTitle">Results</h2>
+    <p id="resultsNote" class="hint"></p>
+    <div id="results" hidden>
+      <div class="scroll"><table id="scores"></table></div>
+      <h3 id="matrixTitle"></h3>
+      <p class="hint">Rows are what the person did, columns are what the model said. Counts are 1.5 second windows.</p>
+      <div class="scroll"><table id="matrix"></table></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/training.js"></script>
+</body>
+</html>

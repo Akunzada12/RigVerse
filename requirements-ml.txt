@@ -1,0 +1,4 @@
+# Python 3.11 - public-dataset training (ml/public_data). Everything in requirements.txt, plus graphs.
+-r requirements.txt
+matplotlib==3.11.2
+seaborn==0.13.2

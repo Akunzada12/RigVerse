@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RigVerse Studio</title>
+<link rel="preload" href="vendor/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body class="studio">
+<header class="appbar">
+  <h1 class="logo">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="6" r="4"/><path d="M16 11v10M16 13L6 8M16 13l10 6M16 21l-6 9M16 21l7 9"/></svg>
+    RigVerse <span class="crumb">Studio</span>
+  </h1>
+  <ul id="chips" aria-label="System status"></ul>
+  <a class="navlink" href="training.html">Training dashboard</a>
+</header>
+
+<main>
+  <section id="source" class="panel" aria-labelledby="sourceTitle">
+    <div class="card">
+      <h2 class="card-title" id="sourceTitle">Input <span class="tag">Webcam</span></h2>
+      <div id="preview">
+        <video id="video" muted playsinline></video>
+        <canvas id="overlay" width="640" height="480"></canvas>
+        <p id="placeholder">Camera is off</p>
+      </div>
+      <div class="pair">
+        <button id="start" class="primary">Start camera</button>
+        <button id="stop" disabled>Stop</button>
+      </div>
+      <p id="hint" class="hint">Stand back far enough that your whole body is in frame.</p>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">No camera?</h2>
+      <label class="button" id="uploadButton">Upload a video<input id="upload" type="file" accept="video/*"></label>
+      <p class="label" id="testLabel">Or play a test motion</p>
+      <div id="test" role="group" aria-labelledby="testLabel"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Tracking</h2>
+      <dl id="metrics">
+        <div title="New poses per second from the server"><dt>Poses/s</dt><dd id="fps">–</dd></div>
+        <div title="Frames per second the 3D view is drawn at"><dt>Render/s</dt><dd id="renderFps">–</dd></div>
+        <div title="From sending a camera frame to receiving its pose"><dt>Round trip</dt><dd id="latency">–</dd></div>
+        <div title="MediaPipe pose detection time"><dt>Detection</dt><dd id="detect">–</dd></div>
+        <div title="Server time after detection: smoothing, action recognition, retargeting"><dt>Pipeline</dt><dd id="pipelineMs">–</dd></div>
+        <div><dt>Legs seen</dt><dd id="legs">–</dd></div>
+        <div title="Share of the whole processor used by the RigVerse server"><dt>CPU</dt><dd id="cpu">–</dd></div>
+        <div title="Memory used by the RigVerse server"><dt>Memory</dt><dd id="memory">–</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="stage" aria-label="3D preview">
+    <div id="viewport"><div id="word" aria-hidden="true"></div>
+      <span id="labelBasic" class="caption" hidden>Basic transfer</span><span id="labelEnhanced" class="caption" hidden>Cartoon enhanced</span></div>
+    <div class="hud" aria-hidden="true">
+      <span class="badge badge-live">Live</span>
+      <span class="badge badge-rec">Rec</span>
+    </div>
+    <div id="banner" role="alert" hidden><span id="bannerText"></span><button id="bannerClose">Dismiss</button></div>
+    <div id="action">
+      <span id="actionLabel">Ready</span>
+      <strong id="actionName">Start the camera or pick a test motion</strong>
+      <span id="confidenceRow" hidden><meter id="confidence" min="0" max="1" value="0" aria-label="Confidence"></meter><span id="confidenceText"></span></span>
+    </div>
+    <div id="views" role="group" aria-label="Camera angle">
+      <button data-view="front">Front</button><button data-view="angle">Angle</button><button data-view="side">Side</button>
+    </div>
+  </section>
+
+  <section id="side" class="panel" aria-label="Studio tools">
+    <div class="card card-fill">
+      <nav aria-label="Tools">
+        <button class="tab" data-tab="character" aria-pressed="true">Character</button>
+        <button class="tab" data-tab="takes" aria-pressed="false">Takes</button>
+        <button class="tab" data-tab="data" aria-pressed="false">Training</button>
+      </nav>
+
+      <div data-panel="character">
+        <div id="characters" role="group" aria-label="Character"></div>
+        <h2 class="section-title">Performance</h2>
+        <label class="slider">Cartoon exaggeration <output id="exaggerationOut">1.0</output>
+          <input id="exaggeration" type="range" min="0" max="2" step="0.1" value="1"></label>
+        <label class="slider">Smoothing <output id="smoothingOut">0.50</output>
+          <input id="smoothing" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+        <h2 class="section-title">View</h2>
+        <label class="switch">Compare with basic transfer<input id="compare" type="checkbox" role="switch"></label>
+        <label class="switch">Mirror my movements<input id="mirror" type="checkbox" role="switch" checked></label>
+        <label class="switch">Show skeleton<input id="bones" type="checkbox" role="switch"></label>
+        <button id="calibrate" class="wide">Calibrate posture</button>
+        <p id="notice" class="hint" aria-live="polite">Use this if the character leans while you stand straight.</p>
+      </div>
+
+      <div data-panel="takes" hidden>
+        <ul id="takes"></ul>
+      </div>
+
+      <div data-panel="data" hidden>
+        <p class="hint">Start the camera, pick an action and keep doing it until the timer ends. Record several takes of every action from several people.</p>
+        <label class="field">Person ID<input id="participant" value="p1" maxlength="20" autocomplete="off"></label>
+        <div class="pair">
+          <label class="field">Action<select id="label"><option>idle</option><option>walking</option><option>jumping</option><option>waving</option><option>clapping</option><option>squatting</option></select></label>
+          <label class="field">Seconds<input id="seconds" type="number" min="3" max="30" value="8"></label>
+        </div>
+        <button id="capture" class="primary wide">Record sample</button>
+        <p id="captureStatus" class="hint" aria-live="polite"></p>
+        <table id="counts"></table>
+        <p class="hint">Record full videos, build the dataset and train the models in the <a href="training.html">training dashboard</a>.</p>
+        <h2 class="section-title">Model comparison</h2>
+        <table id="models"></table>
+        <p id="modelsNote" class="hint"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline" aria-label="Action timeline">
+    <div id="transport">
+      <button id="record" title="Record (R)"><i aria-hidden="true"></i><span id="recordText">Record</span></button>
+      <button id="play" title="Play or pause (Space)" disabled>Play</button>
+      <output id="clock">0.0 s</output>
+      <span id="mode">Recognised actions appear here as they happen</span>
+      <button id="save" disabled>Save take</button>
+      <span class="join">
+        <select id="format" aria-label="Export format">
+          <option value="glb">GLB (3D)</option><option value="bvh">BVH (Blender)</option>
+          <option value="webm">WebM video</option><option value="json">JSON data</option>
+        </select>
+        <button id="export" disabled>Export</button>
+      </span>
+    </div>
+    <div id="sheet">
+      <ol id="rows"></ol>
+      <div id="lanes">
+        <canvas id="strip" aria-hidden="true"></canvas>
+        <input id="scrub" type="range" min="0" max="1" step="0.001" value="0" disabled aria-label="Playback position">
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

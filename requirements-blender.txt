@@ -1,0 +1,4 @@
+# Only needed to regenerate the characters. Install in a SEPARATE environment:
+# bpy needs numpy below 2, which differs from requirements.txt.
+bpy==5.0.1
+numpy==1.26.4
